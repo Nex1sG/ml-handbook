@@ -199,38 +199,46 @@ pre code { font:inherit; }
 #pv-lab .pv-lab-controls{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;max-width:820px;margin:auto}#pv-lab .pv-lab-controls .pv-control{width:100%;min-width:0;margin:12px 0}#pv-lab .pv-lab-controls label{gap:10px}#pv-lab .pv-select{display:flex;align-items:center;gap:12px;flex-wrap:wrap}#pv-lab select{font:inherit;color:var(--ink);background:#fff;border:1px solid var(--axis);border-radius:3px;padding:7px 8px;max-width:100%}#pv-lab input:disabled{opacity:.42;cursor:default}#pv-lab .pv-lab-table{max-width:820px;font-variant-numeric:tabular-nums}#pv-lab .pv-lab-table td:not(:first-child),#pv-lab .pv-lab-table th:not(:first-child){text-align:right}#pv-lab .pv-lab-table tr:nth-child(3) td:not(:first-child){color:var(--accent);font-weight:600}#pv-lab .pv-expected{stroke:#666;stroke-dasharray:3 3;stroke-width:1.6}#pv-lab .pv-noise-zero{stroke:#aaa;stroke-dasharray:3 3;stroke-width:1.2}#pv-lab .pv-legend{margin:8px 0 15px}@media(max-width:600px){#pv-lab .pv-lab-controls{grid-template-columns:1fr;gap:0}#pv-lab .pv-select{align-items:flex-start;flex-direction:column}}
 .bv-options{max-width:820px;margin:12px auto 20px;display:flex;flex-wrap:wrap;gap:12px 24px;font:14px/1.5 Arial,sans-serif}.bv-options label{display:flex;align-items:center;gap:6px;cursor:pointer}.bv-options input{accent-color:var(--accent)}.bv-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin-top:8px;font:13px/1.5 Arial,sans-serif;color:var(--muted)}.bv-key{width:20px;height:2px;display:inline-block;vertical-align:middle;margin-right:6px;background:var(--accent)}.bv-key.prior{background:#a5a4a0}.bv-key.lik{background:repeating-linear-gradient(90deg,#555 0 5px,transparent 5px 8px)}.bv-data{max-width:820px;margin:12px auto;display:flex;flex-wrap:wrap;gap:12px 26px;justify-content:space-between;font:14px/1.55 Arial,sans-serif;color:var(--muted)}.bv-data strong{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}.bv-data .bv-map{color:var(--accent)}.bv-control{max-width:820px;margin:17px auto;font:14px/1.5 Arial,sans-serif}.bv-control label{display:flex;justify-content:space-between;gap:8px}.bv-control output{color:var(--accent);font-weight:600}.bv-prior{stroke:#a5a4a0;stroke-width:2;fill:none}.bv-lik{stroke:#555;stroke-width:1.9;stroke-dasharray:6 4;fill:none}.bv-posterior{stroke:var(--accent);stroke-width:2.6;fill:none}.bv-mark{stroke:var(--accent);stroke-width:1.3;stroke-dasharray:3 3}.bv-mle{stroke:#555;stroke-width:1.2;stroke-dasharray:4 4}.bv-note{max-width:820px;margin:10px auto;font:13px/1.55 Arial,sans-serif;color:var(--muted)}@media(max-width:560px){.bv-data{gap:7px 14px}.bv-legend{gap:6px 12px}.bv-legend,.bv-note{font-size:12px}#bv-density text{font-size:12px}}
 
-/* Навигация единого лонгрида */
-#contents { max-width:820px; margin:30px auto 60px; padding:19px 0 20px; border-top:1px solid var(--grid); border-bottom:1px solid var(--grid); }
-#contents h2 { font-size:19px; letter-spacing:0; margin:0 0 14px; }
-#contents ol { margin:0; padding-left:1.55em; font:15px/1.65 Arial,Helvetica,sans-serif; }
-#contents li { padding:3px 0 3px 4px; }
-#contents a { color:var(--ink); text-decoration:none; }
-#contents a:hover, #contents a:focus-visible { color:var(--accent); text-decoration:underline; }
-article > section { scroll-margin-top:24px; }
+/* Навигация: закреплённое оглавление для LMS и обычного браузера */
+.article-layout { min-width:0; }
+#longread-nav { position:sticky; top:0; z-index:100; background:#fff; border-bottom:1px solid var(--grid); font:14px/1.45 Arial,Helvetica,sans-serif; }
+#longread-nav .lr-nav-inner { max-width:1040px; margin:auto; padding:0 32px; }
+#longread-menu { position:relative; max-width:820px; margin:0 auto; padding:0; border:0; }
+#longread-menu > summary { min-height:54px; margin:0; display:flex; align-items:center; gap:12px; color:var(--ink); font:14px/1.45 Arial,Helvetica,sans-serif; list-style:none; cursor:pointer; }
+#longread-menu > summary::-webkit-details-marker { display:none; }
+#longread-menu > summary::marker { content:''; }
+.lr-nav-trigger { display:inline-flex; align-items:center; gap:8px; flex:none; color:var(--accent); font-weight:600; }
+.lr-nav-trigger svg { width:16px; height:16px; flex:none; }
+.lr-nav-current { min-width:0; flex:1; text-align:right; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.lr-nav-chevron { flex:none; width:12px; height:12px; transition:transform .15s ease; }
+#longread-menu[open] .lr-nav-chevron { transform:rotate(180deg); }
+#longread-menu .lr-nav-panel { position:absolute; top:100%; left:0; right:0; background:#fff; border:1px solid var(--grid); border-top:0; padding:10px 12px 14px; max-height:min(65vh,460px); overflow:auto; overscroll-behavior:contain; box-shadow:0 8px 18px rgba(0,0,0,.07); }
+#longread-menu ol { list-style:none; margin:0; padding:0; }
+#longread-menu li { margin:0; }
+#longread-menu a { display:flex; align-items:baseline; gap:9px; color:var(--ink); text-decoration:none; padding:9px 10px; border-left:2px solid transparent; overflow-wrap:anywhere; }
+#longread-menu a .lr-num { flex:0 0 1.8em; color:var(--muted); font-variant-numeric:tabular-nums; }
+#longread-menu a:hover, #longread-menu a:focus-visible { background:#f6f5f3; color:var(--accent); }
+#longread-menu a[aria-current="location"] { border-left-color:var(--accent); background:#fbf4ef; color:var(--accent); }
+#longread-menu a[aria-current="location"] .lr-num { color:inherit; }
+article > section { scroll-margin-top:76px; }
 article > section + section { margin-top:76px; }
 .chapter-end { max-width:820px; margin:34px auto 0; font:13px/1.5 Arial,sans-serif; }
 .chapter-end a { color:var(--muted); text-decoration:none; }
 .chapter-end a:hover { color:var(--accent); text-decoration:underline; }
-@media (min-width:1200px) {
-  .article-layout { max-width:1340px; margin:0 auto; display:grid; grid-template-columns:235px minmax(0,1040px); gap:28px; align-items:start; }
-  .article-layout article { width:100%; min-width:0; }
-  #contents { position:sticky; top:28px; max-height:calc(100vh - 56px); overflow:auto; margin:65px 0 0 22px; border:0; border-right:1px solid var(--grid); padding:0 20px 10px 0; }
-  #contents ol { font-size:13px; }
-  #contents a[aria-current="location"] { color:var(--accent); }
+@media (max-width:560px) {
+  #longread-nav .lr-nav-inner { padding:0 19px; }
+  #longread-menu > summary { min-height:52px; font-size:12px; gap:8px; }
+  #longread-menu .lr-nav-panel { padding:6px; }
+  #longread-menu a { font-size:13px; padding:9px 7px; }
+  article > section + section { margin-top:52px; }
 }
-@media (max-width:1199px) { .article-layout > #contents { display:none; } }
-@media (min-width:1200px) { article > #contents-mobile { display:none; } }
-#contents-mobile { max-width:820px; margin:24px auto 42px; }
-#contents-mobile ol { font:14px/1.75 Arial,sans-serif; padding-left:1.6em; }
-#contents-mobile li { padding:3px 0; }
-#contents-mobile a { color:var(--ink); text-underline-offset:3px; }
-@media (max-width:560px) { article > section + section { margin-top:52px; } }
+@media (prefers-reduced-motion:reduce) { .lr-nav-chevron { transition:none; } }
 
 @media (min-width:760px) { body { font-size:20px; } }
 </style></head>
-<body id="top"><div class="article-layout"><nav id="contents" aria-label="Оглавление"><h2>Оглавление</h2><ol><li><a href="#problem">Постановка задачи</a></li><li><a href="#linear-model">Математическая модель линейной регрессии</a></li><li><a href="#loss-functions">От модели к задаче оптимизации</a></li><li><a href="#least-squares">Аналитическое решение МНК</a></li><li><a href="#numerical-stability">Почему аналитическое решение не всегда удобно?</a></li><li><a href="#regularization">Регуляризация</a></li><li><a href="#feature-transformations">Что значит линейная модель?</a></li><li><a href="#probabilistic-view">Вероятностный взгляд</a></li><li><a href="#bayesian-view">Байесовский взгляд на регуляризацию</a></li><li><a href="#conclusion">Заключение</a></li></ol></nav><article><header>
+<body id="top"><nav id="longread-nav" aria-label="Навигация по лонгриду"><div class="lr-nav-inner"><details id="longread-menu"><summary><span class="lr-nav-trigger"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Оглавление</span><span id="lr-nav-current" class="lr-nav-current">1. Постановка задачи</span><svg class="lr-nav-chevron" aria-hidden="true" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4l4 4 4-4"/></svg></summary><div class="lr-nav-panel"><ol><li><a href="#problem"><span class="lr-num">1.</span><span class="lr-title">Постановка задачи</span></a></li><li><a href="#linear-model"><span class="lr-num">2.</span><span class="lr-title">Математическая модель линейной регрессии</span></a></li><li><a href="#loss-functions"><span class="lr-num">3.</span><span class="lr-title">От модели к задаче оптимизации</span></a></li><li><a href="#least-squares"><span class="lr-num">4.</span><span class="lr-title">Аналитическое решение МНК</span></a></li><li><a href="#numerical-stability"><span class="lr-num">5.</span><span class="lr-title">Почему аналитическое решение не всегда удобно?</span></a></li><li><a href="#regularization"><span class="lr-num">6.</span><span class="lr-title">Регуляризация</span></a></li><li><a href="#feature-transformations"><span class="lr-num">7.</span><span class="lr-title">Что значит линейная модель?</span></a></li><li><a href="#probabilistic-view"><span class="lr-num">8.</span><span class="lr-title">Вероятностный взгляд</span></a></li><li><a href="#bayesian-view"><span class="lr-num">9.</span><span class="lr-title">Байесовский взгляд на регуляризацию</span></a></li><li><a href="#conclusion"><span class="lr-num">10.</span><span class="lr-title">Заключение</span></a></li></ol></div></details></div></nav><div class="article-layout"><article><header>
     <h1>Линейная регрессия</h1>
-</header><details id="contents-mobile" open><summary>Оглавление</summary><nav aria-label="Оглавление"><ol><li><a href="#problem">Постановка задачи</a></li><li><a href="#linear-model">Математическая модель линейной регрессии</a></li><li><a href="#loss-functions">От модели к задаче оптимизации</a></li><li><a href="#least-squares">Аналитическое решение МНК</a></li><li><a href="#numerical-stability">Почему аналитическое решение не всегда удобно?</a></li><li><a href="#regularization">Регуляризация</a></li><li><a href="#feature-transformations">Что значит линейная модель?</a></li><li><a href="#probabilistic-view">Вероятностный взгляд</a></li><li><a href="#bayesian-view">Байесовский взгляд на регуляризацию</a></li><li><a href="#conclusion">Заключение</a></li></ol></nav></details>
+</header>
 
 <section id="problem">
     <div class="prose">
@@ -289,7 +297,7 @@ y = df['winpercent']</code></pre>
         <p><strong>Обучить модель</strong> означает подобрать значения её параметров на основе обучающей выборки. При этом некоторые характеристики модели или алгоритма задаются отдельно, например максимальная степень полинома, если вместо прямой мы решили использовать полиномиальную зависимость. Такие настройки называют <strong>гиперпараметрами</strong>.</p>
         <p>Далее разберёмся, как устроена линейная модель и каким образом можно определить её параметры по наблюдениям.</p>
     </div>
-<p class="chapter-end"><a href="#top">↑ К оглавлению</a></p>
+<p class="chapter-end"><a href="#top">↑ К началу</a></p>
 </section>
 <section id="linear-model">
     <div class="prose">
@@ -335,7 +343,7 @@ y = df['winpercent']</code></pre>
         <div class="math"><math display="block"><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mo>(</mo><mtable><mtr><mtd><msub><mover accent="true"><mi>y</mi><mo>^</mo></mover><mn>1</mn></msub></mtd></mtr><mtr><mtd><mo>⋮</mo></mtd></mtr><mtr><mtd><msub><mover accent="true"><mi>y</mi><mo>^</mo></mover><mi>n</mi></msub></mtd></mtr></mtable><mo>)</mo><mo>=</mo><mover accent="true"><mi>X</mi><mo>~</mo></mover><mi>w</mi></math></div>
         <p>Мы определили семейство моделей, но пока не определили, какие значения параметров следует выбрать. Для этого нужно численно оценивать расхождение между наблюдениями и предсказаниями. Этим займёмся в следующем разделе.</p>
     </div>
-<p class="chapter-end"><a href="#top">↑ К оглавлению</a></p>
+<p class="chapter-end"><a href="#top">↑ К началу</a></p>
 </section>
 <section id="loss-functions">
     <div class="prose">
@@ -384,7 +392,7 @@ y = df['winpercent']</code></pre>
         <div class="math"><math display="block"><mover accent="true"><mi>w</mi><mo>^</mo></mover><mo>∈</mo><munder><mo>arg min</mo><mrow><mi>w</mi><mo>∈</mo><msup><mi mathvariant="double-struck">R</mi><mrow><mi>d</mi><mo>+</mo><mn>1</mn></mrow></msup></mrow></munder><mi>J</mi><mo>(</mo><mi>w</mi><mo>)</mo></math></div>
         <p>В нашей задаче при использовании всех 11 признаков оптимизируемая функция зависит от 12 параметров. Перебирать их возможные значения уже неудобно. В следующем разделе получим решение МНК в явном виде и выясним, при каких условиях оно единственно.</p>
     </div>
-<p class="chapter-end"><a href="#top">↑ К оглавлению</a></p>
+<p class="chapter-end"><a href="#top">↑ К началу</a></p>
 </section>
 <section id="least-squares">
 <div class="prose">
@@ -467,7 +475,7 @@ y = df['winpercent']</code></pre>
     <p>представляет собой ортогональную проекцию вектора ответов <i>y</i> на это пространство. Именно поэтому МНК даёт ближайший к <i>y</i> вектор предсказаний в евклидовой норме. Здесь речь идёт о пространстве ℝ<sup>n</sup>, а не о перпендикулярах от наблюдений к прямой на первом графике.</p>
     <p>В случае линейно зависимых столбцов матрица Грама необратима, хотя минимум задачи МНК всё равно существует. Более того, даже при обратимой матрице её обращение может оказаться численно неудачным. В следующем разделе разберёмся, почему и как с этим работать.</p>
 </div>
-<p class="chapter-end"><a href="#top">↑ К оглавлению</a></p>
+<p class="chapter-end"><a href="#top">↑ К началу</a></p>
 </section>
 <section id="numerical-stability">
 <div class="prose">
@@ -527,7 +535,7 @@ y = df['winpercent']</code></pre>
     <p>Это QR-разложение. Для плотной матрицы при <i>n</i> ≥ <i>m</i> оно требует O(<i>nm</i><sup>2</sup>) операций и обычно обеспечивает лучшую численную устойчивость, чем решение через нормальные уравнения. Сингулярное разложение также позволяет решать МНК без формирования матрицы Грама и работать со случаями неполного ранга.</p>
     <p>Но более устойчивый вычислительный алгоритм сам по себе не устраняет чувствительность коэффициентов к данным. Поэтому попробуем изменить саму задачу оптимизации, добавив штраф за слишком большие значения параметров. К этому мы перейдём в следующем разделе.</p>
 </div>
-<p class="chapter-end"><a href="#top">↑ К оглавлению</a></p>
+<p class="chapter-end"><a href="#top">↑ К началу</a></p>
 </section>
 <section id="regularization">
 <div class="prose">
@@ -608,7 +616,7 @@ y = df['winpercent']</code></pre>
     <p>Здесь s<sub>j</sub> &gt; 0; постоянные признаки можно исключить. После стандартизации единичное изменение признака соответствует одному стандартному отклонению, а штраф становится сопоставимее для разных коэффициентов. Бинарные признаки также можно стандартизовать, хотя выбор масштаба зависит от задачи и желаемой интерпретации параметров.</p>
     <p>До сих пор мы изменяли целевую функцию, не меняя семейство линейных моделей. В следующем разделе посмотрим, какие ещё зависимости можно описывать с помощью таких моделей, если преобразовывать исходные признаки.</p>
 </div>
-<p class="chapter-end"><a href="#top">↑ К оглавлению</a></p>
+<p class="chapter-end"><a href="#top">↑ К началу</a></p>
 </section>
 <section id="feature-transformations">
 <div class="prose">
@@ -671,7 +679,7 @@ y = df['winpercent']</code></pre>
 <div class="prose">
     <p>Выбор преобразований определяет семейство функций, среди которых мы ищем модель. Но даже достаточно гибкая модель может не объяснить все различия между наблюдаемыми ответами. В следующем разделе посмотрим на эту задачу с вероятностной точки зрения.</p>
 </div>
-<p class="chapter-end"><a href="#top">↑ К оглавлению</a></p>
+<p class="chapter-end"><a href="#top">↑ К началу</a></p>
 </section>
 <section id="probabilistic-view">
 <div class="prose">
@@ -768,7 +776,7 @@ y = df['winpercent']</code></pre>
 <p>Для доказательства теоремы рассмотрим другую линейную несмещённую оценку B y. Несмещённость для всех w<sup>∗</sup> означает B X̃ = I. Запишем B = A + D; тогда D X̃ = 0. Смешанные слагаемые AD<sup>⊤</sup> и DA<sup>⊤</sup> равны нулю, поэтому разность ковариационных матриц имеет вид σ²DD<sup>⊤</sup> и положительно полуопределена.</p>
 </details>
 <div class="prose"><p>Пока мы считали коэффициенты неизвестными константами, а случайность связывали с ответами. В следующем разделе рассмотрим другой подход: зададим распределение на самих параметрах и вернёмся к регуляризации Ridge и Lasso.</p></div>
-<p class="chapter-end"><a href="#top">↑ К оглавлению</a></p>
+<p class="chapter-end"><a href="#top">↑ К началу</a></p>
 </section>
 <section id="bayesian-view">
 <div class="prose">
@@ -818,7 +826,7 @@ y = df['winpercent']</code></pre>
 </figure>
 <div class="prose"><p>Для нормального априорного распределения апостериорная плотность также нормальна, её максимум постепенно смещается к нулю. При распределении Лапласа максимум может оказаться точно в нуле уже при конечном значении масштаба. При этом в обеих задачах ошибки по-прежнему имеют одно и то же нормальное распределение.</p>
 <p>Регуляризацию можно рассматривать как способ учесть априорные представления о параметрах модели. Насколько хорошо эти представления помогают предсказывать новые данные и как выбирать λ, обсудим во втором лонгриде.</p></div>
-<p class="chapter-end"><a href="#top">↑ К оглавлению</a></p>
+<p class="chapter-end"><a href="#top">↑ К началу</a></p>
 </section>
 <section id="conclusion">
     <div class="prose">
@@ -827,7 +835,7 @@ y = df['winpercent']</code></pre>
         <p>До сих пор нас в основном интересовало, насколько хорошо модель описывает имеющиеся наблюдения. Но в машинном обучении модель строится для того, чтобы делать предсказания на новых объектах, ответы для которых нам ещё неизвестны. Даже если мы достаточно точно описали рейтинг сладостей из нашей выборки, это не означает, что мы сможем так же точно предсказать популярность нового продукта.</p>
         <p>В следующей части вернёмся к нашему датасету и посмотрим, как оценивать качество модели на новых данных, выбирать её сложность и коэффициент регуляризации. Это позволит разобраться в проблеме переобучения и понять, почему минимизация ошибки на обучающей выборке сама по себе не является конечной целью обучения.</p>
     </div>
-<p class="chapter-end"><a href="#top">↑ К оглавлению</a></p>
+<p class="chapter-end"><a href="#top">↑ К началу</a></p>
 </section>
 </article></div><script></script>
 <script>(() => {
@@ -1096,10 +1104,31 @@ document.querySelectorAll('input[name=bv-law]').forEach(e=>e.addEventListener('c
 })();
 </script><script>
 (()=>{
- const links=[...document.querySelectorAll('#contents a')];
- const sections=links.map(a=>document.getElementById(a.hash.slice(1)));
- function update(){let idx=0; for(let i=0;i<sections.length;i++) if(sections[i].getBoundingClientRect().top<=100) idx=i;
- links.forEach((a,i)=>{if(i===idx)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});}
- let pending=false; window.addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(()=>{update();pending=false})}},{passive:true});update();
+ const menu=document.getElementById('longread-menu');
+ const summary=menu.querySelector('summary');
+ const current=document.getElementById('lr-nav-current');
+ const bar=document.getElementById('longread-nav');
+ const links=[...menu.querySelectorAll('a[href^="#"]')];
+ const sections=links.map(a=>document.getElementById(decodeURIComponent(a.hash.slice(1))));
+ let active=-1, pending=false;
+ function update(){
+   let idx=0;
+   const threshold=bar.getBoundingClientRect().bottom+36;
+   sections.forEach((s,i)=>{if(s && s.getBoundingClientRect().top<=threshold) idx=i;});
+   if(idx===active) return;
+   active=idx;
+   links.forEach((a,i)=>{if(i===idx) a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});
+   const title=`${idx+1}. ${links[idx].querySelector('.lr-title').textContent}`;
+   current.textContent=title; current.title=title;
+ }
+ function schedule(){if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;update();});}}
+ links.forEach(a=>a.addEventListener('click',()=>{menu.open=false;schedule();}));
+ document.addEventListener('pointerdown',e=>{if(menu.open && !menu.contains(e.target))menu.open=false;});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape' && menu.open){menu.open=false;summary.focus({preventScroll:true});}});
+ window.addEventListener('scroll',schedule,{passive:true});
+ window.addEventListener('resize',schedule,{passive:true});
+ window.addEventListener('hashchange',schedule);
+ window.addEventListener('load',schedule);
+ update();
 })();
 </script></body></html>
